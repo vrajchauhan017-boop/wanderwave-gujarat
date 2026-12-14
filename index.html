@@ -264,6 +264,7 @@
             text-align: center;
             font-weight: 600;
         }
+        #feedback-success:target + .feedback-uploader .feedback-upload-status { display: block; }
         .feedback-photo {
             width: 100%;
             height: 180px;
@@ -628,6 +629,7 @@
         </section>
 
         <section class="inner-container" id="feedback">
+            <span id="feedback-success"></span>
             <h2 class="section-title text-center">Explorer Feedbacks</h2>
             <div class="feedback-grid">
                 <div class="feedback-card">
@@ -651,10 +653,11 @@
             <div class="feedback-uploader">
                 <h3 class="text-center">Share Your Previous Trip Feedback</h3>
                 <p class="text-muted text-center mb-20">Upload a photo and tell other explorers about your experience.</p>
-                <form id="feedback-form">
+                <form id="feedback-form" name="previous-trip-feedback" method="POST" action="#feedback-success" data-netlify="true" enctype="multipart/form-data">
+                    <input type="hidden" name="form-name" value="previous-trip-feedback">
                     <div class="form-group">
                         <label for="feedback-name">Your Name</label>
-                        <input id="feedback-name" type="text" maxlength="60" placeholder="Enter your name" required>
+                        <input id="feedback-name" name="name" type="text" maxlength="60" placeholder="Enter your name" required>
                     </div>
                     <div class="form-group">
                         <label>Rating</label>
@@ -673,15 +676,15 @@
                     </div>
                     <div class="form-group">
                         <label for="feedback-message">Your Feedback</label>
-                        <textarea id="feedback-message" rows="4" maxlength="500" placeholder="Share what you enjoyed..." required></textarea>
+                        <textarea id="feedback-message" name="feedback" rows="4" maxlength="500" placeholder="Share what you enjoyed..." required></textarea>
                     </div>
                     <div class="form-group">
                         <label for="feedback-photo">Trip Photo (optional, JPG or PNG, up to 2 MB)</label>
-                        <input id="feedback-photo" type="file" accept="image/jpeg,image/png">
+                        <input id="feedback-photo" name="photo" type="file" accept="image/jpeg,image/png">
                     </div>
                     <button type="submit" class="btn submit-btn">Upload Feedback</button>
-                    <button type="button" id="clear-feedbacks" class="btn submit-btn clear-feedback-btn">Clear Uploaded Feedback</button>
-                    <p id="feedback-status" class="feedback-upload-status" role="status"></p>
+                    <button type="reset" class="btn submit-btn clear-feedback-btn">Clear Form</button>
+                    <p id="feedback-status" class="feedback-upload-status" role="status">Thank you! Your feedback and photo have been submitted.</p>
                 </form>
             </div>
         </section>
@@ -811,129 +814,5 @@
         </div>
     </footer>
 
-    <script>
-        (function () {
-            const storageKey = 'wanderwaveUploadedFeedback';
-            const form = document.getElementById('feedback-form');
-            const feedbackGrid = document.getElementById('uploaded-feedbacks');
-            const status = document.getElementById('feedback-status');
-            const photoInput = document.getElementById('feedback-photo');
-            const clearButton = document.getElementById('clear-feedbacks');
-
-            function getSavedFeedback() {
-                try {
-                    return JSON.parse(localStorage.getItem(storageKey)) || [];
-                } catch (error) {
-                    return [];
-                }
-            }
-
-            function saveFeedback(entries) {
-                try {
-                    localStorage.setItem(storageKey, JSON.stringify(entries));
-                    return true;
-                } catch (error) {
-                    showStatus('The photo is too large to save. Please choose a smaller image.');
-                    return false;
-                }
-            }
-
-            function showStatus(message) {
-                status.textContent = message;
-                status.style.display = 'block';
-                setTimeout(function () {
-                    status.style.display = 'none';
-                }, 4000);
-            }
-
-            function renderFeedback(entries) {
-                feedbackGrid.replaceChildren();
-
-                entries.forEach(function (entry) {
-                    const card = document.createElement('div');
-                    card.className = 'feedback-card';
-
-                    if (entry.photo) {
-                        const photo = document.createElement('img');
-                        photo.className = 'feedback-photo';
-                        photo.src = entry.photo;
-                        photo.alt = 'Trip photo uploaded by ' + entry.name;
-                        card.appendChild(photo);
-                    }
-
-                    const stars = document.createElement('div');
-                    stars.className = 'stars';
-                    stars.textContent = '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating);
-                    card.appendChild(stars);
-
-                    const message = document.createElement('p');
-                    message.textContent = '"' + entry.message + '"';
-                    card.appendChild(message);
-
-                    const name = document.createElement('h4');
-                    name.textContent = '- ' + entry.name;
-                    card.appendChild(name);
-                    feedbackGrid.appendChild(card);
-                });
-            }
-
-            function readPhoto(file) {
-                return new Promise(function (resolve, reject) {
-                    if (!file) {
-                        resolve('');
-                        return;
-                    }
-                    if (!['image/jpeg', 'image/png'].includes(file.type)) {
-                        reject(new Error('Please upload a JPG or PNG image.'));
-                        return;
-                    }
-                    if (file.size > 2 * 1024 * 1024) {
-                        reject(new Error('Please choose an image smaller than 2 MB.'));
-                        return;
-                    }
-                    const reader = new FileReader();
-                    reader.onload = function () { resolve(reader.result); };
-                    reader.onerror = function () { reject(new Error('The photo could not be read.')); };
-                    reader.readAsDataURL(file);
-                });
-            }
-
-            form.addEventListener('submit', async function (event) {
-                event.preventDefault();
-                const name = document.getElementById('feedback-name').value.trim();
-                const message = document.getElementById('feedback-message').value.trim();
-                const rating = Number(document.querySelector('input[name="rating"]:checked').value);
-
-                if (!name || !message) {
-                    showStatus('Please enter your name and feedback.');
-                    return;
-                }
-
-                try {
-                    const photo = await readPhoto(photoInput.files[0]);
-                    const entries = getSavedFeedback();
-                    entries.unshift({ name: name, message: message, rating: rating, photo: photo });
-                    if (saveFeedback(entries)) {
-                        renderFeedback(entries);
-                        form.reset();
-                        showStatus('Your feedback has been uploaded successfully!');
-                        feedbackGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                } catch (error) {
-                    showStatus(error.message);
-                }
-            });
-
-            clearButton.addEventListener('click', function () {
-                localStorage.removeItem(storageKey);
-                renderFeedback([]);
-                showStatus('Uploaded feedback has been cleared.');
-            });
-
-            renderFeedback(getSavedFeedback());
-        })();
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -216,7 +216,8 @@
         </div>
 
         <div class="contact-form">
-            <form action="#" method="POST">
+            <form name="wanderwave-contact" method="POST" action="#contact-success" data-netlify="true">
+                <input type="hidden" name="form-name" value="wanderwave-contact">
                 <div class="form-group">
                     <label for="name">Full Name</label>
                     <input type="text" id="name" placeholder="Enter your full name" required>
@@ -235,6 +236,7 @@
                 </div>
                 <button type="submit" class="submit-btn">Send Message</button>
             </form>
+            <span id="contact-success"></span>
         </div>
 
     </section>
@@ -275,6 +277,5 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
