@@ -746,21 +746,23 @@
             <h2 class="section-title text-center">Contact Our Mentors</h2>
             <div class="form-box-contact">
                 <p class="text-muted text-center mb-20">Have any queries regarding the planning? Drop a message!</p>
-                <form action="#">
+                <form name="wanderwave-contact" method="POST" action="#contact-success" data-netlify="true">
+                    <input type="hidden" name="form-name" value="wanderwave-contact">
                     <div class="form-group">
                         <label>Name</label>
-                        <input type="text" placeholder="Your Name" required>
+                        <input type="text" name="name" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
                         <label>Email</label>
-                        <input type="email" placeholder="Your Email" required>
+                        <input type="email" name="email" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
                         <label>Message</label>
-                        <textarea rows="4" placeholder="How can we guide you?" required></textarea>
+                        <textarea rows="4" name="message" placeholder="How can we guide you?" required></textarea>
                     </div>
                     <button type="submit" class="btn submit-btn btn-secondary">Send Message</button>
                 </form>
+                <span id="contact-success"></span>
             </div>
         </section>
     </main>
