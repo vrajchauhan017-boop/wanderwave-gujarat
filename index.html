@@ -704,20 +704,20 @@
                             <input type="hidden" name="form-name" value="wanderwave-booking">
                             <div class="form-group">
                                 <label>Full Name</label>
-                                <input type="text" placeholder="John Doe" required>
+                                <input type="text" name="name" placeholder="John Doe" required>
                             </div>
                             <div class="form-group">
                                 <label>Email ID</label>
-                                <input type="email" placeholder="example@mail.com" required>
+                                <input type="email" name="email" placeholder="example@mail.com" required>
                             </div>
                             <div class="form-group">
                                 <label>Phone Number</label>
-                                <input type="tel" placeholder="10-digit number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+                                <input type="tel" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
                             </div>
                             
                             <div class="form-group">
                                 <label>Select Favorite Package</label>
-                                <select required>
+                                <select name="package" required>
                                     <option value="">-- Choose a Tour Package --</option>
                                     <option>Dwarkadhish Temple Tour</option>
                                     <option>Somnath Divine Package</option>
@@ -729,7 +729,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Travel Date</label>
-                                <input type="date" required>
+                                <input type="date" name="travel-date" required>
                             </div>
                             
                             <button type="submit" class="btn submit-btn">Confirm Booking</button>
