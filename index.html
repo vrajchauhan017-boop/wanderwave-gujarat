@@ -284,6 +284,17 @@
             padding: 60px 20px;
             border-radius: 24px;
         }
+        #contact-success {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #edf9f0;
+            color: #217a36;
+            text-align: center;
+            font-weight: 600;
+        }
+        #contact-success:target { display: block; }
         .form-box {  
             max-width: 550px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 15px; box-shadow: var(--shadow); border: 1px solid #eee;
          }
@@ -762,7 +773,7 @@
                     </div>
                     <button type="submit" class="btn submit-btn btn-secondary">Send Message</button>
                 </form>
-                <span id="contact-success"></span>
+                <span id="contact-success">Thank you! Your message has been submitted successfully.</span>
             </div>
         </section>
     </main>
