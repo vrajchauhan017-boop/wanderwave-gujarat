@@ -21,7 +21,13 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        body { background-color: #f4f7fb; color: var(--text-dark); }
+        body {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(14,116,144,.14), transparent 22rem),
+                radial-gradient(circle at 88% 70%, rgba(234,88,12,.10), transparent 24rem),
+                linear-gradient(135deg, #dcecf3 0%, #edf3f7 48%, #f7ede5 100%);
+            color: var(--text-dark);
+        }
 
         .header {
             display: flex; justify-content: space-between; align-items: center; padding: 15px 8%;
