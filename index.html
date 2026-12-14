@@ -399,12 +399,19 @@
         /* --- Footer Bottom --- */
         .footer-bottom {
             text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            color: #aaa;
+            width: min(1100px, calc(100% - 40px));
+            margin: 35px auto 0;
+            padding: 22px 20px 18px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            border-bottom: 1px solid rgba(255,255,255,.05);
+            color: #b8c1d1;
             font-size: 14px;
+            background: rgba(255,255,255,.025);
+            border-radius: 14px;
         }
+        .footer-bottom p { margin: 0; }
+        .footer-bottom p:first-child { color: #dce5f2; font-weight: 500; }
+        .footer-bottom p:last-child { margin-top: 8px; color: #91a0b8; font-size: 13px; letter-spacing: .3px; }
 
         /* --- Mobile Responsive --- */
         @media (max-width: 768px) {

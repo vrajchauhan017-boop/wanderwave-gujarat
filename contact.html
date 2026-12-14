@@ -114,7 +114,20 @@
         .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
         .footer-brand h3 { color: var(--text-light); font-size: 24px; }
         .footer-brand h3 span { color: var(--accent-color); }
-        .footer-bottom { text-align: center; padding-top: 20px; font-size: 14px; color: #94a3b8; }
+        .footer-bottom {
+            width: min(1100px, calc(100% - 40px));
+            margin: 35px auto 0;
+            padding: 22px 20px 18px;
+            text-align: center;
+            font-size: 14px;
+            color: #dce5f2;
+            background: rgba(255,255,255,.025);
+            border-top: 1px solid rgba(255,255,255,.12);
+            border-bottom: 1px solid rgba(255,255,255,.05);
+            border-radius: 14px;
+        }
+        .footer-bottom p { margin: 0; }
+        .footer-bottom p:last-child { margin-top: 8px; color: #91a0b8; font-size: 13px; letter-spacing: .3px; }
 
         /* MOBILE VIEW (આનાથી મોબાઇલમાં બન્ને ઉપર-નીચે દેખાશે) */
         @media (max-width: 768px) {
@@ -257,7 +270,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 TravelX Gujarat Tourism. All rights reserved. Made with Love.</p>
+            <p>&copy; 2026 WanderWave Gujarat Tourism | Your Personal Travel Guide | All rights reserved</p>
+            <p>Prepared by Vraj Chauhan</p>
         </div>
     </footer>
 
