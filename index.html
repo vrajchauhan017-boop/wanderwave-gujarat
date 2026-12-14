@@ -103,6 +103,67 @@
             </div>
         </section>
 
+        <section class="py-5" id="feedback">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">Explorer Feedbacks</h2>
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-4"><div class="card feedback-card p-4 text-center h-100"><div class="stars mb-2">★★★★★</div><p class="fst-italic text-muted">"Amazing experience! The Rann of Kutch trip was unforgettable."</p><h3 class="h6 fw-bold text-primary mb-0">- Rahul Desai</h3></div></div>
+                    <div class="col-lg-4"><div class="card feedback-card p-4 text-center h-100"><div class="stars mb-2">★★★★★</div><p class="fst-italic text-muted">"WanderWave made our Statue of Unity family trip very easy."</p><h3 class="h6 fw-bold text-primary mb-0">- Sneha Patel</h3></div></div>
+                    <div class="col-lg-4"><div class="card feedback-card p-4 text-center h-100"><div class="stars mb-2">★★★★☆</div><p class="fst-italic text-muted">"Great project! The destination information is accurate and useful."</p><h3 class="h6 fw-bold text-primary mb-0">- Amit Sharma</h3></div></div>
+                </div>
+                <div id="uploaded-feedbacks" class="row g-4 mb-4" aria-live="polite"></div>
+                <div class="card content-card mx-auto p-4 p-md-5" style="max-width:700px">
+                    <h3 class="h4 fw-bold text-center">Share Your Previous Trip Feedback</h3>
+                    <p class="text-muted text-center small mb-4">Upload a photo and tell other explorers about your experience.</p>
+                    <form id="feedback-form">
+                        <div class="mb-3"><label class="form-label fw-semibold" for="feedback-name">Your Name</label><input class="form-control" id="feedback-name" maxlength="60" placeholder="Enter your name" required></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Rating</label><div class="rating-input" role="radiogroup" aria-label="Feedback rating"><input type="radio" id="rating-5" name="rating" value="5" checked><label for="rating-5">★</label><input type="radio" id="rating-4" name="rating" value="4"><label for="rating-4">★</label><input type="radio" id="rating-3" name="rating" value="3"><label for="rating-3">★</label><input type="radio" id="rating-2" name="rating" value="2"><label for="rating-2">★</label><input type="radio" id="rating-1" name="rating" value="1"><label for="rating-1">★</label></div></div>
+                        <div class="mb-3"><label class="form-label fw-semibold" for="feedback-message">Your Feedback</label><textarea class="form-control" id="feedback-message" rows="4" maxlength="500" placeholder="Share what you enjoyed..." required></textarea></div>
+                        <div class="mb-3"><label class="form-label fw-semibold" for="feedback-photo">Trip Photo (JPG or PNG, up to 2 MB)</label><input class="form-control" id="feedback-photo" type="file" accept="image/jpeg,image/png"></div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Upload Feedback</button>
+                        <button type="button" id="clear-feedbacks" class="btn btn-outline-secondary w-100 py-2 mt-2">Clear Uploaded Feedback</button>
+                        <p id="feedback-status" class="alert alert-success py-2 mt-3 mb-0 text-center d-none" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-white" id="booking-area">
+            <span id="booking-success"></span>
+            <div class="container" id="booking-content">
+                <h2 class="section-title text-center mb-5">Book Your Tour</h2>
+                <div class="card content-card mx-auto p-4 p-md-5" style="max-width:600px">
+                    <div class="booking-form">
+                        <h3 class="h5 fw-bold text-primary text-center mb-2">Enter Details & Select Package</h3>
+                        <p class="text-muted small text-center mb-4">Fill this form to book your favorite tour.</p>
+                        <form action="#booking-success">
+                            <div class="mb-3"><label class="form-label fw-semibold">Full Name</label><input class="form-control" type="text" placeholder="John Doe" required></div>
+                            <div class="mb-3"><label class="form-label fw-semibold">Email ID</label><input class="form-control" type="email" placeholder="example@mail.com" required></div>
+                            <div class="mb-3"><label class="form-label fw-semibold">Phone Number</label><input class="form-control" type="tel" placeholder="10-digit number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required></div>
+                            <div class="mb-3"><label class="form-label fw-semibold">Select Favorite Package</label><select class="form-select" required><option value="">-- Choose a Tour Package --</option><option>Dwarkadhish Temple Tour</option><option>Somnath Divine Package</option><option>Statue of Unity Special</option><option>Sasan Gir Wildlife Trail</option><option>Rann of Kutch Desert Experience</option><option>Modhera Heritage Tour</option></select></div>
+                            <div class="mb-4"><label class="form-label fw-semibold">Travel Date</label><input class="form-control" type="date" required></div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Confirm Booking</button>
+                        </form>
+                    </div>
+                    <div class="success-box text-center">
+                        <div class="display-5 mb-3">✨🎉✨</div><h3 class="h4 text-success fw-bold">Booking Request Successful!</h3><p class="text-muted">Thank you for choosing WanderWave!</p><div class="alert alert-success text-start"><strong>📩 What's Next?</strong><br>Itinerary and payment details will be sent to your Email ID and Phone Number.</div><a href="#booking-area" class="btn btn-success px-4">Plan Another Tour</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6"><h3 class="h4 fw-bold text-primary">Wander<span class="text-danger">Wave</span></h3><p class="small mb-0">Experience the vibrant colors, divine temples, and untamed nature of Gujarat.</p></div>
+                <div class="col-6 col-lg-3"><h4 class="h6 fw-bold text-primary">Quick Links</h4><ul class="list-unstyled small"><li class="mb-2"><a href="#home">Home</a></li><li class="mb-2"><a href="about.html">About Us</a></li><li class="mb-2"><a href="#packages">Tour Packages</a></li></ul></div>
+                <div class="col-6 col-lg-3"><h4 class="h6 fw-bold text-primary">Contact Info</h4><p class="small mb-1">hello@wanderwave.com</p><p class="small mb-1">+91 98765 43210</p><p class="small mb-0">Gujarat, India</p></div>
+            </div>
+            <hr class="border-secondary mt-4"><p class="small text-center text-secondary mb-0">&copy; 2026 WanderWave Gujarat | Prepared by Vraj Chauhan</p>
+        </div>
+    </footer>
+
         <section class="py-5 bg-white" id="about">
             <div class="container py-4">
                 <h2 class="section-title text-center mb-5">Why Choose WanderWave?</h2>
