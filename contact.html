@@ -3,221 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - TravelX Gujarat</title>
-    
+    <title>Contact Us - WanderWave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* CORE CSS VARIABLES */
-        :root {
-            --primary-color: #0f2b5c; 
-            --accent-color: #d4af37;  
-            --bg-color: #f7f9fc;      
-            --text-dark: #2c3e50;
-            --text-light: #ffffff;
-            --card-shadow: 0 10px 30px rgba(15, 43, 92, 0.08);
-        }
-
-        * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body { background-color: var(--bg-color); color: var(--text-dark); }
-
-        /* HEADER & NAVBAR */
-        .header {
-            display: flex; justify-content: space-between; align-items: center; padding: 15px 8%;
-            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000;
-        }
-        .logo-container { display: flex; align-items: center; gap: 10px; }
-        .gujarat-logo {
-            background: linear-gradient(135deg, var(--primary-color), #1d4ed8); color: var(--accent-color);
-            padding: 8px 15px; border-radius: 8px; font-weight: 800; font-size: 18px;
-        }
-        .logo-text {
-             font-size: 24px; font-weight: 700; color: var(--primary-color);
-             }
-        .logo-text span { color: var(--accent-color); }
-        .navbar { display: flex; align-items: center; gap: 30px; }
-        .navbar a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; transition: 0.3s; }
-        .navbar a:hover { color: var(--primary-color); }
-
-        /* HERO SECTION */
-        .hero-contact {
-            background: linear-gradient(rgba(15, 43, 92, 0.9), rgba(15, 43, 92, 0.8)), url('https://images.unsplash.com/photo-1596422846543-75c6fc197f0a?w=1600&q=80') no-repeat center center/cover;
-            height: 35vh; display: flex; justify-content: center; align-items: center; text-align: center; color: var(--text-light);
-        }
-        .hero-contact h1 { font-size: 40px; font-weight: 800; color: var(--accent-color); }
-
-        /* 📍 MAIN CONTACT LAYOUT (SIDE-BY-SIDE) */
-        .contact-container { 
-            max-width: 1200px; 
-            margin: 60px auto; 
-            padding: 0 20px; 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; /* આનાથી બંને બાજુ-બાજુમાં ગોઠવાશે */
-            gap: 50px; 
-            align-items: start;
-        }
-        
-        /* LEFT SIDE: ADDRESS INFO */
-        .contact-info { 
-            background: #fff; 
-            padding: 40px; 
-            border-radius: 16px; 
-            box-shadow: var(--card-shadow); 
-            border-top: 4px solid var(--accent-color);
-        }
-        .contact-info h2 { color: var(--primary-color); margin-bottom: 20px; font-size: 28px; }
-        .info-item { margin-bottom: 25px; }
-        .info-item h4 { color: var(--primary-color); font-size: 18px; margin-bottom: 5px; }
-        .info-item p { color: #2c3e50; font-weight: 500; margin-bottom: 0; line-height: 1.5; }
-
-        /* RIGHT SIDE: CONTACT FORM */
-        .contact-form { 
-            background: #fff; 
-            padding: 40px; 
-            border-radius: 16px; 
-            box-shadow: var(--card-shadow); 
-            border-top: 4px solid var(--primary-color); 
-        }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary-color); }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; transition: 0.3s;
-        }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-color); box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
-        
-        .submit-btn {
-            background: var(--primary-color); color: #fff; padding: 12px 25px; border: none; border-radius: 8px;
-            font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s;
-        }
-        .submit-btn:hover { background: var(--accent-color); color: var(--primary-color); }
-
-        /* FOOTER */
-        .footer { background: var(--primary-color); color: #cbd5e1; padding: 50px 20px 20px; margin-top: 80px; border-top: 5px solid var(--accent-color); }
-        .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
-        .footer-brand h3 { color: var(--text-light); font-size: 24px; }
-        .footer-brand h3 span { color: var(--accent-color); }
-        .footer-bottom { text-align: center; padding-top: 20px; font-size: 14px; color: #94a3b8; }
-
-        /* MOBILE VIEW (આનાથી મોબાઇલમાં બન્ને ઉપર-નીચે દેખાશે) */
-        @media (max-width: 768px) {
-            .header {
-                padding: 12px 16px;
-                flex-direction: column;
-                gap: 12px;
-            }
-            .navbar {
-                width: 100%;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px 18px;
-            }
-            .navbar a { font-size: 14px; }
-            .hero-contact {
-                height: 32vh;
-                min-height: 220px;
-                padding: 20px;
-            }
-            .hero-contact h1 { font-size: 32px; }
-            .contact-container {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                margin: 40px auto;
-            }
-            .contact-info,
-            .contact-form { padding: 28px 20px; }
-        }
-
-        @media (max-width: 480px) {
-            .gujarat-logo { padding: 7px 10px; font-size: 14px; }
-            .logo-text { font-size: 20px; }
-            .logo-container { justify-content: center; }
-            .navbar { gap: 8px 10px; }
-            .contact-container { padding: 0 16px; }
-            .contact-info h2 { font-size: 24px; }
-            .footer { margin-top: 40px; }
-        }
+        :root { --primary:#087ff5; --secondary:#ff6b6b; }
+        body { font-family:"Poppins",sans-serif; color:#263544; background:#f7f9fc }
+        .navbar { min-height:82px; background:rgba(17,24,39,.97)!important }
+        .navbar-brand { font-size:28px;font-weight:800;letter-spacing:-1px }.navbar-brand span{color:var(--secondary)}
+        .navbar-dark .nav-link { color:#fff;font-weight:600;padding:10px 14px }.navbar-dark .nav-link:hover{color:#65b1ff}
+        .hero-contact { min-height:330px;background:linear-gradient(rgba(13,27,42,.72),rgba(27,38,59,.72)),url("https://images.unsplash.com/photo-1596422846543-75c6fc197f0a?w=1600&q=80") center/cover;color:#fff }
+        .contact-card{border:0;border-radius:16px;box-shadow:0 10px 30px rgba(31,45,61,.09)}
+        .form-control{border:2px solid #edf0f4;padding:12px 14px}.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 .2rem rgba(8,127,245,.12)}
+        footer{background:#151d2b;color:#d8dee8}footer a{color:#d8dee8;text-decoration:none}footer a:hover{color:#65b1ff}
+        @media(max-width:767.98px){.navbar{min-height:72px}.hero-contact{min-height:270px}}
     </style>
 </head>
 <body>
-
-    <header class="header">
-        <div class="logo-container">
-            <div class="gujarat-logo">GUJARAT</div>
-            <div class="logo-text">Travel<span>X</span></div>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-white" href="index.html">Wander<span>Wave</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#packages">Tour Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary rounded-pill px-4 py-2 fw-bold" href="index.html#booking-area">Book Tour</a></li>
+                </ul>
+            </div>
         </div>
-        <nav class="navbar">
-            <a href="index.html">Home</a>
-            <a href="index.html#destinations">Explore Places</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html" style="color: var(--primary-color); border-bottom: 2px solid var(--accent-color);">Contact Us</a>
-        </nav>
+    </nav>
+    <header class="hero-contact d-flex align-items-center text-center">
+        <div class="container"><h1 class="display-4 fw-bold">Get In Touch</h1><p class="lead mb-0">We are here to help you plan your perfect Gujarat trip.</p></div>
     </header>
-
-    <section class="hero-contact">
-        <div>
-            <h1>Get In Touch</h1>
-            <p>We're here to help you plan your perfect trip.</p>
-        </div>
-    </section>
-
-    <section class="contact-container">
-        
-        <div class="contact-info">
-            <h2>Contact Information</h2>
-            <p style="color: #516278; margin-bottom: 30px; line-height: 1.6;">Planning a trip to Gujarat or have any queries regarding our tour packages? Feel free to reach out to our team. We are available 24/7 to assist you.</p>
-            
-            <div class="info-item">
-                <h4>📍 Office Address</h4>
-                <p>TravelX Hub, 404 Heritage Square,<br>Ashram Road, Ahmedabad,<br>Gujarat - 380009</p>
-            </div>
-            <div class="info-item">
-                <h4>📞 Phone Number</h4>
-                <p>+91 98765 43210<br>+91 79 2654 3210</p>
-            </div>
-            <div class="info-item">
-                <h4>✉️ Email Address</h4>
-                <p>hello@travelxgujarat.com<br>support@travelxgujarat.com</p>
-            </div>
-        </div>
-
-        <div class="contact-form">
-            <form action="#" method="POST">
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" placeholder="Enter your full name" required>
+    <main class="py-5">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card contact-card h-100 p-4 p-md-5 border-top border-primary border-4">
+                        <h2 class="h3 fw-bold text-primary mb-3">Contact Information</h2>
+                        <p class="text-muted mb-4">Planning a Gujarat trip or have a question about tour packages? Reach out to our team.</p>
+                        <div class="mb-4"><h3 class="h6 fw-bold text-primary">📍 Office Address</h3><p class="text-muted mb-0">WanderWave Hub, Ahmedabad,<br>Gujarat - 380009</p></div>
+                        <div class="mb-4"><h3 class="h6 fw-bold text-primary">📞 Phone Number</h3><p class="text-muted mb-0">+91 98765 43210<br>+91 79 2654 3210</p></div>
+                        <div><h3 class="h6 fw-bold text-primary">✉️ Email Address</h3><p class="text-muted mb-0">hello@wanderwave.com<br>support@wanderwave.com</p></div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" placeholder="Enter your email address" required>
+                <div class="col-lg-7">
+                    <div class="card contact-card h-100 p-4 p-md-5 border-top border-danger border-4">
+                        <form id="contact-form">
+                            <div class="mb-3"><label class="form-label fw-semibold text-primary" for="name">Full Name</label><input class="form-control" type="text" id="name" placeholder="Enter your full name" required></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-primary" for="email">Email Address</label><input class="form-control" type="email" id="email" placeholder="Enter your email address" required></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-primary" for="phone">Phone Number</label><input class="form-control" type="tel" id="phone" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" placeholder="Enter your 10-digit number" required></div>
+                            <div class="mb-4"><label class="form-label fw-semibold text-primary" for="message">Your Message / Inquiry</label><textarea class="form-control" id="message" rows="5" placeholder="How can we help you plan your trip?" required></textarea></div>
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Send Message</button>
+                            <div id="contact-status" class="alert alert-success mt-3 mb-0 d-none text-center" role="status">Thank you! Your message has been received.</div>
+                        </form>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" placeholder="Enter your 10-digit number" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Your Message / Inquiry</label>
-                    <textarea id="message" rows="5" placeholder="How can we help you plan your trip?" required></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
-        </div>
-
-    </section>
-
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>Travel<span>X</span> Gujarat</h3>
-                <p>Your ultimate companion to explore the rich culture of Gujarat.</p>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 TravelX Gujarat Tourism. All rights reserved. Made with Love.</p>
-        </div>
-    </footer>
-
+    </main>
+    <footer class="py-5"><div class="container"><h3 class="h4 fw-bold text-primary text-center mb-2">Wander<span class="text-danger">Wave</span></h3><p class="small text-center mb-4">Explore Gujarat's culture, temples, and heritage.</p><hr class="border-secondary"><p class="small text-center text-secondary mb-0">&copy; 2026 WanderWave Gujarat | Prepared by Vraj Chauhan</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const status = document.getElementById("contact-status");
+            status.classList.remove("d-none");
+            this.reset();
+        });
+    </script>
 </body>
 </html>

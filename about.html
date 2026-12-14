@@ -3,200 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - TravelX Gujarat</title>
+    <title>About Us - WanderWave</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* Reused Core CSS Variables and Resets */
-        :root {
-            --primary-color: #0f2b5c; 
-            --accent-color: #d4af37;  
-            --bg-color: #f7f9fc;      
-            --text-dark: #2c3e50;
-            --text-light: #ffffff;
-            --card-shadow: 0 10px 30px rgba(15, 43, 92, 0.08);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-dark); }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        
-        /* Header Styles */
-        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
-        .logo-container { display: flex; align-items: center; gap: 10px; }
-        .gujarat-logo { background: linear-gradient(135deg, var(--primary-color), #1d4ed8); color: var(--accent-color); padding: 8px 15px; border-radius: 8px; font-weight: 800; font-size: 18px; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(15, 43, 92, 0.2); border: 1px solid rgba(212, 175, 55, 0.3); }
-        .logo-text { font-size: 24px; font-weight: 700; color: var(--primary-color); }
-        .logo-text span { color: var(--accent-color); }
-        .navbar { display: flex; align-items: center; gap: 30px; }
-        .navbar a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 15px; transition: all 0.3s ease; position: relative; padding: 5px 0; }
-        .navbar a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--accent-color); transition: width 0.3s ease; }
-        .navbar a:hover { color: var(--primary-color); }
-        .navbar a:hover::after { width: 100%; }
-        .nav-btn { background: var(--primary-color); color: var(--text-light) !important; padding: 9px 20px; border-radius: 25px; transition: all 0.3s ease !important; border: 1px solid transparent; }
-        .nav-btn:hover { background: transparent; color: var(--primary-color) !important; border-color: var(--primary-color); }
-
-        /* About Us Specific Styles */
-        .hero-about {
-            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(27, 38, 59, 0.8)), 
-                        url('https://images.unsplash.com/photo-1621213032549-373db6da92ee?w=1600&q=80') no-repeat center center/cover;
-            height: 40vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--text-light);
-            border-bottom: 4px solid var(--accent-color);
-        }
-        .hero-about h1 { font-size: 40px; margin-bottom: 10px; font-weight: 800; }
-        .hero-about p { font-size: 18px; color: #f0f4f8; font-weight: 300; }
-
-        .about-section { padding: 60px 0; }
-        .section-title { text-align: center; font-size: 36px; margin-bottom: 10px; color: var(--primary-color); font-weight: 700; }
-        .about-text-container { text-align: center; max-width: 800px; margin: 0 auto 50px; line-height: 1.8; color: #516278; font-size: 16px; }
-        
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
-        .info-card {
-            background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: var(--card-shadow);
-            text-align: center; transition: all 0.4s ease; border: 1px solid rgba(15, 43, 92, 0.03);
-        }
-        .info-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(15, 43, 92, 0.15); border-color: rgba(212, 175, 55, 0.4); }
-        .info-card h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 20px; }
-        .info-card p { color: #516278; font-size: 14px; line-height: 1.6; }
-
-        /* Footer Styles */
-
-        .footer {
-            background: var(--primary-color);
-            color: #cbd5e1;
-            padding: 50px 20px 20px;
-            border-top: 5px solid var(--accent-color);
-        }
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .footer-brand h3 { color: var(--text-light); font-size: 24px; }
-        .footer-brand h3 span { color: var(--accent-color); }
-        .footer-brand p { margin-top: 10px; line-height: 1.6; }
-        .footer-links h4 { color: var(--accent-color); margin-bottom: 12px; }
-        .footer-links ul { list-style: none; }
-        .footer-links li { margin-bottom: 8px; }
-        .footer-links a { color: #cbd5e1; text-decoration: none; }
-        .footer-links a:hover { color: var(--accent-color); }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 12px 16px;
-                flex-direction: column;
-                gap: 12px;
-            }
-            .navbar {
-                width: 100%;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px 18px;
-            }
-            .navbar a { font-size: 14px; }
-            .hero-about { height: 32vh; min-height: 220px; }
-            .hero-about h1 { font-size: 32px; }
-            .hero-about p { font-size: 16px; padding: 0 16px; }
-            .grid-3 { grid-template-columns: 1fr; }
-            .about-section { padding: 45px 0; }
-            .section-title { font-size: 30px; }
-            .footer-content { grid-template-columns: 1fr; text-align: center; }
-        }
-
-        @media (max-width: 480px) {
-            .gujarat-logo { padding: 7px 10px; font-size: 14px; }
-            .logo-text { font-size: 20px; }
-            .logo-container { justify-content: center; }
-            .navbar { gap: 8px 10px; }
-            .nav-btn { padding: 7px 12px !important; }
-            .container { padding: 0 16px; }
-            .info-card { padding: 24px 18px; }
-        }
-    
+        :root { --primary:#087ff5; --secondary:#ff6b6b; --navy:#111827; }
+        body { font-family:"Poppins",sans-serif; color:#263544; background:#f7f9fc; }
+        .navbar { min-height:82px; background:rgba(17,24,39,.97)!important; }
+        .navbar-brand { font-size:28px;font-weight:800;letter-spacing:-1px }.navbar-brand span{color:var(--secondary)}
+        .navbar-dark .nav-link { color:#fff;font-weight:600;padding:10px 14px }.navbar-dark .nav-link:hover{color:#65b1ff}
+        .hero-about { min-height:390px;background:linear-gradient(rgba(13,27,42,.72),rgba(27,38,59,.72)),url("https://images.unsplash.com/photo-1621213032549-373db6da92ee?w=1600&q=80") center/cover;color:#fff }
+        .section-title{font-weight:800}.section-title::after{content:"";display:block;width:70px;height:4px;margin:12px auto 0;border-radius:10px;background:var(--secondary)}
+        .info-card{height:100%;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(31,45,61,.09);transition:.3s ease}.info-card:hover{transform:translateY(-6px)}
+        footer{background:#151d2b;color:#d8dee8}footer a{color:#d8dee8;text-decoration:none}footer a:hover{color:#65b1ff}
+        @media(max-width:767.98px){.navbar{min-height:72px}.hero-about{min-height:300px}}
     </style>
 </head>
 <body>
-
-    <header class="header">
-        <div class="logo-container">
-            <div class="gujarat-logo">GUJARAT</div>
-            <div class="logo-text">Travel<span>X</span></div>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-white" href="index.html">Wander<span>Wave</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#packages">Tour Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-primary rounded-pill px-4 py-2 fw-bold" href="index.html#booking-area">Book Tour</a></li>
+                </ul>
+            </div>
         </div>
-        <nav class="navbar">
-            <a href="index.html#home">Home</a>
-            <a href="index.html#destinations">Explore Places</a>
-            <a href="index.html#book-tour" class="nav-btn">Book Tour</a>
-            <a href="contact.html">Contact us</a>
-            <a href="about.html">About Us</a>
-        </nav>
+    </nav>
+    <header class="hero-about d-flex align-items-center text-center">
+        <div class="container"><h1 class="display-4 fw-bold">About WanderWave</h1><p class="lead mb-0">Your trusted guide to the vibrant heart of Gujarat.</p></div>
     </header>
-
-    <section class="hero-about">
-        <div>
-            <h1>About TravelX</h1>
-            <p>Your trusted guide to the vibrant heart of Gujarat.</p>
-        </div>
-    </section>
-
-    <section class="about-section container" id="guide">
-        <h2 class="section-title">Who We Are</h2>
-        <p style="text-align: center; color: #64748b; margin-bottom: 45px; font-size: 16px;">Passionate locals dedicated to showcasing our beautiful state.</p>
-        
-        <div class="about-text-container">
-            <p>At TravelX Gujarat, we believe that traveling is more than just visiting a place; it's about experiencing the soul of a culture. Founded by native travel enthusiasts, our goal is to provide seamless, culturally rich, and highly immersive travel experiences across Gujarat. Whether you are looking for divine blessings at ancient temples, thrilling wildlife encounters, or a peaceful retreat in the White Desert, we curate journeys that turn into lifelong memories.</p>
-        </div>
-
-        <div class="grid-3">
-            <div class="info-card">
-                <div style="font-size: 40px; margin-bottom: 20px;">🎯</div>
-                <h3>Our Mission</h3>
-                <p>To promote Gujarat's unparalleled heritage and natural beauty globally, ensuring every traveler experiences the warmth, hospitality, and rich traditions of our state with comfort and ease.</p>
+    <main class="py-5">
+        <div class="container py-4">
+            <h2 class="section-title text-center mb-3">Who We Are</h2>
+            <p class="text-center text-muted mb-5">Passionate locals dedicated to showcasing our beautiful state.</p>
+            <div class="mx-auto text-center text-secondary mb-5" style="max-width:850px;line-height:1.8">
+                <p>At WanderWave Gujarat, traveling means experiencing the soul of a culture. Founded by native travel enthusiasts, our goal is to provide seamless, culturally rich, and immersive journeys across Gujarat, from ancient temples and wildlife encounters to peaceful desert retreats.</p>
             </div>
-            <div class="info-card">
-                <div style="font-size: 40px; margin-bottom: 20px;">💎</div>
-                <h3>Our Vision</h3>
-                <p>To become India's leading destination management company for Gujarat, recognized for sustainable tourism, transparent pricing, and unforgettable personalized itineraries.</p>
-            </div>
-            <div class="info-card">
-                <div style="font-size: 40px; margin-bottom: 20px;">🤝</div>
-                <h3>Why Choose Us?</h3>
-                <p>We offer 24/7 on-ground support, exclusive partnerships with premium local hotels, and certified expert guides who know the untold stories behind every monument and street.</p>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card info-card p-4 text-center"><div class="fs-1 mb-3">🎯</div><h3 class="h4 text-primary">Our Mission</h3><p class="text-muted mb-0">Promote Gujarat's heritage and natural beauty while giving every traveler comfort, warmth, and rich local experiences.</p></div></div>
+                <div class="col-md-4"><div class="card info-card p-4 text-center"><div class="fs-1 mb-3">💎</div><h3 class="h4 text-primary">Our Vision</h3><p class="text-muted mb-0">Become a leading Gujarat travel platform recognized for sustainable tourism, transparent pricing, and personalized itineraries.</p></div></div>
+                <div class="col-md-4"><div class="card info-card p-4 text-center"><div class="fs-1 mb-3">🤝</div><h3 class="h4 text-primary">Why Choose Us?</h3><p class="text-muted mb-0">Enjoy on-ground support, premium local partnerships, clear planning, and certified guides who share untold stories.</p></div></div>
             </div>
         </div>
-    </section>
-
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>Travel<span>X</span> Gujarat</h3>
-                <p>Your ultimate companion to explore the rich culture, divine temples, and heritage sites of Gujarat.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="index.html#home">Home</a></li>
-                    <li><a href="index.html#destinations">Explore Places</a></li>
-                    <li><a href="index.html#book-tour">Book Tour</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Support</h4>
-                <ul>
-                    <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                </ul>
-            </div>
-        </div>
-        <div style="margin-top: 20px; text-align: center; font-size: 14px; color: #94a3b8;">
-            <p>© 2026 TravelX Gujarat Tourism. All rights reserved. Made with Love.</p>
-        </div>
+    </main>
+    <footer class="py-5">
+        <div class="container"><div class="row g-4"><div class="col-lg-6"><h3 class="h4 fw-bold text-primary">Wander<span class="text-danger">Wave</span></h3><p class="small mb-0">Your companion to explore Gujarat's culture, temples, and heritage.</p></div><div class="col-6 col-lg-3"><h4 class="h6 fw-bold text-primary">Quick Links</h4><ul class="list-unstyled small"><li><a href="index.html#home">Home</a></li><li><a href="index.html#packages">Tour Packages</a></li></ul></div><div class="col-6 col-lg-3"><h4 class="h6 fw-bold text-primary">Support</h4><ul class="list-unstyled small"><li><a href="contact.html">Contact Us</a></li><li><a href="about.html">About Us</a></li></ul></div></div><hr class="border-secondary mt-4"><p class="small text-center text-secondary mb-0">&copy; 2026 WanderWave Gujarat | Prepared by Vraj Chauhan</p></div>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
