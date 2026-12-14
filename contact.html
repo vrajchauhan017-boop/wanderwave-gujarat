@@ -22,7 +22,13 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        body { background-color: var(--bg-color); color: var(--text-dark); }
+        body {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(15,43,92,.07), transparent 24rem),
+                radial-gradient(circle at 90% 70%, rgba(212,175,55,.08), transparent 24rem),
+                linear-gradient(135deg, #f9fbff 0%, #eef4fb 100%);
+            color: var(--text-dark);
+        }
 
         /* HEADER & NAVBAR */
         .header {
@@ -96,7 +102,15 @@
         .submit-btn:hover { background: var(--accent-color); color: var(--primary-color); }
 
         /* FOOTER */
-        .footer { background: var(--primary-color); color: #cbd5e1; padding: 50px 20px 20px; margin-top: 80px; border-top: 5px solid var(--accent-color); }
+        .footer {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(212,175,55,.12), transparent 22rem),
+                linear-gradient(135deg, #0f2b5c 0%, #09182f 100%);
+            color: #cbd5e1;
+            padding: 50px 20px 20px;
+            margin-top: 80px;
+            border-top: 5px solid var(--accent-color);
+        }
         .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
         .footer-brand h3 { color: var(--text-light); font-size: 24px; }
         .footer-brand h3 span { color: var(--accent-color); }
