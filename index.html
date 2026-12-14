@@ -194,6 +194,61 @@
         .feedback-card p { font-style: italic; color: #666; margin-bottom: 15px; }
         .feedback-card h4 { color: var(--primary); }
         .stars { color: #FFD700; font-size: 1.2rem; }
+        .feedback-uploader {
+            max-width: 700px;
+            margin: 35px auto 60px;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+        .feedback-uploader h3 { color: var(--dark); margin-bottom: 8px; }
+        .feedback-uploader .rating-input {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+        .feedback-uploader .rating-input input { display: none; }
+        .feedback-uploader .rating-input label {
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 1.8rem;
+            line-height: 1;
+            margin: 0;
+        }
+        .feedback-uploader .rating-input label:hover,
+        .feedback-uploader .rating-input label:hover ~ label,
+        .feedback-uploader .rating-input input:checked ~ label { color: #FFD700; }
+        .feedback-upload-status {
+            display: none;
+            margin: 15px 0 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #edf9f0;
+            color: #217a36;
+            text-align: center;
+            font-weight: 600;
+        }
+        .feedback-photo {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .clear-feedback-btn {
+            background: transparent;
+            color: #6c757d;
+            border: 1px solid #ced4da;
+            margin-top: 10px;
+        }
+        .clear-feedback-btn:hover {
+            background: #f1f3f5;
+            color: #343a40;
+            box-shadow: none;
+        }
 
         /* --- Forms & Booking Area --- */
         .form-box {  
@@ -527,6 +582,44 @@
                     <h4>- Amit Sharma</h4>
                 </div>
             </div>
+            <div id="uploaded-feedbacks" class="feedback-grid" aria-live="polite"></div>
+
+            <div class="feedback-uploader">
+                <h3 class="text-center">Share Your Previous Trip Feedback</h3>
+                <p class="text-muted text-center mb-20">Upload a photo and tell other explorers about your experience.</p>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback-name">Your Name</label>
+                        <input id="feedback-name" type="text" maxlength="60" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-input" role="radiogroup" aria-label="Feedback rating">
+                            <input type="radio" id="rating-5" name="rating" value="5" checked>
+                            <label for="rating-5" title="5 stars">★</label>
+                            <input type="radio" id="rating-4" name="rating" value="4">
+                            <label for="rating-4" title="4 stars">★</label>
+                            <input type="radio" id="rating-3" name="rating" value="3">
+                            <label for="rating-3" title="3 stars">★</label>
+                            <input type="radio" id="rating-2" name="rating" value="2">
+                            <label for="rating-2" title="2 stars">★</label>
+                            <input type="radio" id="rating-1" name="rating" value="1">
+                            <label for="rating-1" title="1 star">★</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-message">Your Feedback</label>
+                        <textarea id="feedback-message" rows="4" maxlength="500" placeholder="Share what you enjoyed..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-photo">Trip Photo (optional, JPG or PNG, up to 2 MB)</label>
+                        <input id="feedback-photo" type="file" accept="image/jpeg,image/png">
+                    </div>
+                    <button type="submit" class="btn submit-btn">Upload Feedback</button>
+                    <button type="button" id="clear-feedbacks" class="btn submit-btn clear-feedback-btn">Clear Uploaded Feedback</button>
+                    <p id="feedback-status" class="feedback-upload-status" role="status"></p>
+                </form>
+            </div>
         </section>
 
         <section class="section-full bg-white" id="booking-area">
@@ -641,6 +734,130 @@
             <p>Prepared by Vraj Chauhan</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const storageKey = 'wanderwaveUploadedFeedback';
+            const form = document.getElementById('feedback-form');
+            const feedbackGrid = document.getElementById('uploaded-feedbacks');
+            const status = document.getElementById('feedback-status');
+            const photoInput = document.getElementById('feedback-photo');
+            const clearButton = document.getElementById('clear-feedbacks');
+
+            function getSavedFeedback() {
+                try {
+                    return JSON.parse(localStorage.getItem(storageKey)) || [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            function saveFeedback(entries) {
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(entries));
+                    return true;
+                } catch (error) {
+                    showStatus('The photo is too large to save. Please choose a smaller image.');
+                    return false;
+                }
+            }
+
+            function showStatus(message) {
+                status.textContent = message;
+                status.style.display = 'block';
+                setTimeout(function () {
+                    status.style.display = 'none';
+                }, 4000);
+            }
+
+            function renderFeedback(entries) {
+                feedbackGrid.replaceChildren();
+
+                entries.forEach(function (entry) {
+                    const card = document.createElement('div');
+                    card.className = 'feedback-card';
+
+                    if (entry.photo) {
+                        const photo = document.createElement('img');
+                        photo.className = 'feedback-photo';
+                        photo.src = entry.photo;
+                        photo.alt = 'Trip photo uploaded by ' + entry.name;
+                        card.appendChild(photo);
+                    }
+
+                    const stars = document.createElement('div');
+                    stars.className = 'stars';
+                    stars.textContent = '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating);
+                    card.appendChild(stars);
+
+                    const message = document.createElement('p');
+                    message.textContent = '"' + entry.message + '"';
+                    card.appendChild(message);
+
+                    const name = document.createElement('h4');
+                    name.textContent = '- ' + entry.name;
+                    card.appendChild(name);
+                    feedbackGrid.appendChild(card);
+                });
+            }
+
+            function readPhoto(file) {
+                return new Promise(function (resolve, reject) {
+                    if (!file) {
+                        resolve('');
+                        return;
+                    }
+                    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+                        reject(new Error('Please upload a JPG or PNG image.'));
+                        return;
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        reject(new Error('Please choose an image smaller than 2 MB.'));
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function () { resolve(reader.result); };
+                    reader.onerror = function () { reject(new Error('The photo could not be read.')); };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            form.addEventListener('submit', async function (event) {
+                event.preventEventDefault;
+                event.preventDefault();
+                const name = document.getElementById('feedback-name').value.trim();
+                const message = document.getElementById('feedback-message').value.trim();
+                const rating = Number(document.querySelector('input[name="rating"]:checked').value);
+
+                if (!name || !message) {
+                    showStatus('Please enter your name and feedback.');
+                    return;
+                }
+
+                try {
+                    const photo = await readPhoto(photoInput.files[0]);
+                    const entries = getSavedFeedback();
+                    entries.unshift({ name: name, message: message, rating: rating, photo: photo });
+                    if (saveFeedback(entries)) {
+                        renderFeedback(entries);
+                        form.reset();
+                        showStatus('Your feedback has been uploaded successfully!');
+                        feedbackGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                } catch (error) {
+                    showStatus(error.message);
+                }
+            });
+
+            clearButton.addEventListener('click', function () {
+                localStorage.removeItem(storageKey);
+                renderFeedback([]);
+                showStatus('Uploaded feedback has been cleared.');
+            });
+
+            renderFeedback(getSavedFeedback());
+        })();
+    </script>
 
 </body>
 </html>
