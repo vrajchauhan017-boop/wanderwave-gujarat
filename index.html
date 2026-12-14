@@ -195,6 +195,20 @@
         .feedback-card p { font-style: italic; color: #666; margin-bottom: 15px; }
         .feedback-card h4 { color: var(--primary); }
         .stars { color: #FFD700; font-size: 1.2rem; }
+        #uploaded-feedbacks {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: -40px auto 60px;
+        }
+        #uploaded-feedbacks:empty { display: none; }
+        #uploaded-feedbacks .feedback-card {
+            min-width: 0;
+            padding: 18px;
+        }
+        #uploaded-feedbacks .feedback-card p {
+            max-height: 72px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
         .feedback-uploader {
             max-width: 700px;
             margin: 35px auto 60px;
@@ -234,7 +248,7 @@
         }
         .feedback-photo {
             width: 100%;
-            max-height: 220px;
+            height: 140px;
             object-fit: cover;
             border-radius: 8px;
             margin-bottom: 12px;
@@ -363,6 +377,7 @@
             .hero h1 { font-size: 2.5rem; }
             .section-full { padding: 50px 15px; }
             .gallery-grid { grid-template-columns: 1fr; }
+            #uploaded-feedbacks { grid-template-columns: 1fr; margin: -30px auto 45px; }
             .footer-grid { text-align: center; }
         }
     </style>
