@@ -231,24 +231,23 @@
                 <input type="hidden" name="form-name" value="wanderwave-contact">
                 <div class="form-group">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" placeholder="Enter your full name" required>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" placeholder="Enter your email address" required>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
                 </div>
                 <div class="form-group">
                     <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" placeholder="Enter your 10-digit number" required>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your 10-digit number" required>
                 </div>
                 <div class="form-group">
                     <label for="message">Your Message / Inquiry</label>
-                    <textarea id="message" rows="5" placeholder="How can we help you plan your trip?" required></textarea>
+                    <textarea id="message" name="message" rows="5" placeholder="How can we help you plan your trip?" required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Send Message</button>
             </form>
-            <span id="contact-success"></span>
-            <div class="form-status"><strong>Thank you!</strong> Your message has been submitted successfully.</div>
+            <span id="contact-success"><strong>Thank you!</strong> Your message has been submitted successfully.</span>
         </div>
 
     </section>
