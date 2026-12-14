@@ -100,6 +100,17 @@
             font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s;
         }
         .submit-btn:hover { background: var(--accent-color); color: var(--primary-color); }
+        #contact-success {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: #edf9f0;
+            color: #217a36;
+            text-align: center;
+            font-weight: 600;
+        }
+        #contact-success:target { display: block; }
 
         /* FOOTER */
         .footer {
@@ -237,6 +248,7 @@
                 <button type="submit" class="submit-btn">Send Message</button>
             </form>
             <span id="contact-success"></span>
+            <div class="form-status"><strong>Thank you!</strong> Your message has been submitted successfully.</div>
         </div>
 
     </section>

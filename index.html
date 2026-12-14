@@ -264,7 +264,7 @@
             text-align: center;
             font-weight: 600;
         }
-        #feedback-success:target + .feedback-uploader .feedback-upload-status { display: block; }
+        #feedback-success:target ~ .feedback-uploader .feedback-upload-status { display: block; }
         .feedback-photo {
             width: 100%;
             height: 180px;
@@ -700,7 +700,8 @@
                         <h3 class="text-primary mb-10">Enter Details & Select Package</h3>
                         <p class="text-muted mb-20">Fill this simple form to book your favorite tour.</p>
                         
-                        <form action="#booking-success">
+                        <form name="wanderwave-booking" method="POST" action="#booking-success" data-netlify="true">
+                            <input type="hidden" name="form-name" value="wanderwave-booking">
                             <div class="form-group">
                                 <label>Full Name</label>
                                 <input type="text" placeholder="John Doe" required>
