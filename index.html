@@ -435,3 +435,130 @@
                 </div>
             </div>
         </section>
+
+        <section id="packages">
+            <div class="container">
+                <h2 class="section-title">Exclusive Tour Packages</h2>
+                <div class="packages">
+                    <details class="package-card">
+                        <summary><img src="images/dwarkadhish-temple.png" alt="Dwarkadhish Temple"><div class="title"><h3>Dwarkadhish Temple Tour</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹6,000</span><ol><li>Arrive and check into the hotel.</li><li>Visit Dwarkadhish Temple.</li><li>Take a boat ride to Bet Dwarka.</li><li>Enjoy sunset at Gomti Ghat.</li></ol></div>
+                    </details>
+                    <details class="package-card">
+                        <summary><img src="images/somnath-temple.png" alt="Somnath Temple"><div class="title"><h3>Somnath Divine Package</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹5,000</span><ol><li>Visit Bhalka Tirth.</li><li>Darshan at Somnath Temple.</li><li>Relax at the beach promenade.</li><li>Watch the evening show.</li></ol></div>
+                    </details>
+                    <details class="package-card">
+                        <summary><img src="images/statue-of-unity.png" alt="Statue of Unity"><div class="title"><h3>Statue of Unity Special</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹4,000</span><ol><li>Visit the Viewing Gallery.</li><li>Explore Valley of Flowers.</li><li>Enjoy Jungle Safari.</li><li>Attend the laser show.</li></ol></div>
+                    </details>
+                    <details class="package-card">
+                        <summary><img src="images/gir-national-park.png" alt="Gir National Park"><div class="title"><h3>Sasan Gir Wildlife Trail</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹7,000</span><ol><li>Book safari permits.</li><li>Take a morning jeep safari.</li><li>Visit Devalia Safari Park.</li><li>Stay at a nearby resort.</li></ol></div>
+                    </details>
+                    <details class="package-card">
+                        <summary><img src="images/rann-of-kutch.png" alt="Rann of Kutch"><div class="title"><h3>Rann of Kutch Experience</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹8,000</span><ol><li>Check into Tent City.</li><li>Enjoy Kutchi food and culture.</li><li>Visit the White Desert.</li><li>Watch sunset and cultural show.</li></ol></div>
+                    </details>
+                    <details class="package-card">
+                        <summary><img src="images/modhera-sun-temple.png" alt="Modhera Sun Temple"><div class="title"><h3>Modhera Heritage Tour</h3><span class="view-link">View Itinerary ▼</span></div></summary>
+                        <div class="package-info"><span class="budget">Budget: ₹3,000</span><ol><li>Visit Surya Kund.</li><li>Explore temple carvings.</li><li>Learn about Solanki architecture.</li><li>Enjoy the light show.</li></ol></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-title">WanderWave Gallery</h2>
+                <div class="gallery">
+                    <img src="images/kishor-resort.jpg" alt="Rann of Kutch">
+                    <img src="images/gallery-somnath.jpg" alt="Somnath Temple">
+                    <img src="images/gallery-dwarkadhish.jpg" alt="Dwarkadhish Temple">
+                    <img src="images/gallery-statue-unity.jpg" alt="Statue of Unity">
+                    <img src="images/gallery-junagadh.jpg" alt="Junagadh">
+                    <img src="images/gallery-modhera.jpg" alt="Modhera Sun Temple">
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <span id="feedback-success"></span>
+            <div class="container">
+                <h2 class="section-title">Explorer Feedbacks</h2>
+                <div class="feedbacks">
+                    <div class="feedback"><div class="stars">★★★★★</div><p>"Amazing experience! The Rann of Kutch trip was unforgettable."</p><h3>- Rahul Desai</h3></div>
+                    <div class="feedback"><div class="stars">★★★★★</div><p>"WanderWave made our Statue of Unity family trip very easy."</p><h3>- Sneha Patel</h3></div>
+                    <div class="feedback"><div class="stars">★★★★☆</div><p>"Clear information and accurate itinerary details."</p><h3>- Amit Sharma</h3></div>
+                </div>
+
+                <div class="form-card" style="margin-top:35px;">
+                    <h3>Share Your Previous Trip Feedback</h3>
+                    <p>Upload a photo and share your experience.</p>
+                    <form name="previous-trip-feedback" method="POST" action="#feedback-success" data-netlify="true" enctype="multipart/form-data">
+                        <input type="hidden" name="form-name" value="previous-trip-feedback">
+                        <div class="form-group"><label for="feedback-name">Your Name</label><input id="feedback-name" name="name" type="text" required></div>
+                        <div class="form-group"><label>Rating</label><div class="rating"><input id="r5" type="radio" name="rating" value="5" checked><label for="r5">★</label><input id="r4" type="radio" name="rating" value="4"><label for="r4">★</label><input id="r3" type="radio" name="rating" value="3"><label for="r3">★</label><input id="r2" type="radio" name="rating" value="2"><label for="r2">★</label><input id="r1" type="radio" name="rating" value="1"><label for="r1">★</label></div></div>
+                        <div class="form-group"><label for="feedback-message">Your Feedback</label><textarea id="feedback-message" name="feedback" rows="4" required></textarea></div>
+                        <div class="form-group"><label for="feedback-photo">Trip Photo</label><input id="feedback-photo" name="photo" type="file" accept="image/jpeg,image/png"></div>
+                        <button type="submit" class="button" style="width:100%;">Upload Feedback</button>
+                        <button type="reset" class="button" style="width:100%;margin-top:8px;background:#777;">Clear Form</button>
+                        <p class="feedback-status">Thank you! Your feedback has been submitted.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <span id="booking-success"></span>
+        <section id="booking" class="stats-section">
+            <div class="container">
+                <h2 class="section-title">Book Your Tour</h2>
+                <div class="form-card">
+                    <div class="booking-form">
+                        <h3>Enter Details & Select Package</h3>
+                        <p>Fill this form to book your favorite tour.</p>
+                        <form name="wanderwave-booking" method="POST" action="#booking-success" data-netlify="true">
+                            <input type="hidden" name="form-name" value="wanderwave-booking">
+                            <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="John Doe" required></div>
+                            <div class="form-group"><label>Email ID</label><input type="email" name="email" placeholder="example@mail.com" required></div>
+                            <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required></div>
+                            <div class="form-group"><label>Select Package</label><select name="package" required><option value="">Choose a Tour Package</option><option>Dwarkadhish Temple Tour</option><option>Somnath Divine Package</option><option>Statue of Unity Special</option><option>Sasan Gir Wildlife Trail</option><option>Rann of Kutch Desert Experience</option><option>Modhera Heritage Tour</option></select></div>
+                            <div class="form-group"><label>Travel Date</label><input type="date" name="travel-date" required></div>
+                            <button type="submit" class="button" style="width:100%;">Confirm Booking</button>
+                        </form>
+                    </div>
+                    <div class="success"><h3>Booking Request Successful!</h3><p>Thank you for choosing WanderWave. Your itinerary details will be sent to your email and phone.</p><br><a href="#booking" class="button">Plan Another Tour</a></div>
+                </div>
+            </div>
+        </section>
+
+        <span id="contact-success"></span>
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="form-card">
+                    <p>Have a question? Send us a message.</p>
+                    <form name="wanderwave-contact" method="POST" action="#contact-success" data-netlify="true">
+                        <input type="hidden" name="form-name" value="wanderwave-contact">
+                        <div class="form-group"><label>Name</label><input type="text" name="name" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                        <div class="form-group"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
+                        <button type="submit" class="button" style="width:100%;background:#ff6b6b;">Send Message</button>
+                    </form>
+                    <p class="feedback-status">Thank you! Your message has been submitted.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div><h3>Wander<span>Wave</span></h3><p>Experience the vibrant colors, temples, and nature of Gujarat.</p></div>
+            <div><h4>Quick Links</h4><p class="footer-links"><a href="#home">🏠 Home</a></p><p class="footer-links"><a href="#about">ℹ️ About Us</a></p><p class="footer-links"><a href="#packages">🧳 Tour Packages</a></p><p class="footer-links"><a href="#gallery">🖼️ Gallery</a></p></div>
+            <div><h4>Contact Info</h4><p>📧 hello@wanderwave.com</p><p>📞 +91 98765 43210</p><p>📍 Gujarat, India</p><p>🕘 Mon-Sat, 9 AM-7 PM</p></div>
+            <div><h4>Website Access</h4><p>🖥️ Desktop</p><p>📱 Mobile</p><p>🌐 Online Website</p><p>📋 Booking and Feedback Forms</p></div>
+        </div>
+        <div class="container footer-bottom"><p>&copy; 2026 WanderWave Gujarat | All rights reserved</p><p>Prepared by Vraj Chauhan</p></div>
+    </footer>
+</body>
+</html>
