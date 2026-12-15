@@ -307,7 +307,7 @@
             text-align: center;
         }
 
-        #feedback-success:target ~ .form-card .feedback-status { display: block; }
+        #feedback-success:target ~ .container .feedback-status { display: block; }
 
         .success {
             display: none;
@@ -318,8 +318,10 @@
             text-align: center;
         }
 
-        #booking-success:target ~ .container .form-card .booking-form { display: none; }
-        #booking-success:target ~ .container .form-card .success { display: block; }
+        #booking-success:target ~ #booking .form-card .booking-form { display: none; }
+        #booking-success:target ~ #booking .form-card .success { display: block; }
+
+        #contact-success:target ~ #contact .feedback-status { display: block; }
 
         .footer {
             background: var(--dark);
