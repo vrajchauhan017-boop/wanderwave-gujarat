@@ -3,820 +3,435 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#222222">
-    <meta name="description" content="WanderWave helps travelers discover and plan memorable Gujarat tours.">
-    <meta name="website-version" content="feedback-uploader-v1">
-    <title>WanderWave - A Responsive Travel Planning Website</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <title>WanderWave Gujarat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #007BFF;
-            --secondary: #FF6B6B;
-            --dark: #2C3E50;
-            --light: #F8F9FA;
-            --white: #FFFFFF;
-            --shadow: 0 8px 30px rgba(0,0,0,0.08);
-            --transition: all 0.3s ease;
+            --blue: #087ff5;
+            --red: #ff6b6b;
+            --dark: #222222;
+            --text: #263544;
+            --background: #f4f7fb;
+            --white: #ffffff;
         }
 
         * {
-    
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: #f4f7fb;
-            color: var(--dark);
+            background: var(--background);
+            color: var(--text);
+            font-family: "Poppins", sans-serif;
         }
 
-        .bg-white { background-color: var(--white); }
-        .text-center { text-align: center; }
-        .text-primary { color: var(--primary); }
-        .text-muted { color: #666; font-size: 14px; }
-        .mb-10 { margin-bottom: 10px; }
-        .mb-20 { margin-bottom: 20px; }
-        
-        .section-full {
-            width: 100%;
-            padding: 80px 20px;
-        }
-        .section-full.bg-white {
-            background-color: #ffffff !important;
-        }
-        #about {
-            background-color: #eef4fb !important;
-        }
-        
-        .inner-container {
+        img { display: block; max-width: 100%; }
+
+        .container {
             width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
+            max-width: 1100px;
+            margin: auto;
         }
-        .skip-link {
-            position: absolute;
-            left: -999px;
-            top: 10px;
-            z-index: 9999;
-            background: #fff;
-            color: #222;
-            padding: 10px 14px;
-            border-radius: 8px;
-        }
-        .skip-link:focus { left: 10px; }
 
         .header {
-            height: 100px;
-            background-color: #222;
-            padding: 0 5%;
+            height: 82px;
+            background: var(--dark);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            justify-content: space-between;
+            padding: 0 5%;
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 100;
         }
 
-        .logo h2 { color: var(--primary); font-weight: 700; font-size: 34px; letter-spacing: -1px; }
-        .logo span { color: var(--secondary); }
-
-        .navbar { display: flex; align-items: center; gap: 16px; }
-        .navbar a {
-            text-decoration: none;
-            color: var(--white);
-            margin: 0 10px;
+        .logo {
+            color: var(--blue);
+            font-size: 28px;
             font-weight: 700;
-            font-size: 15px;
-            transition: var(--transition);
-            position: relative;
-            padding: 14px 6px;
-        }
-        .navbar a:hover { color: var(--primary); }
-        .navbar .btn {
-            min-width: 140px;
-            margin-left: 30px;
-            padding: 12px 22px;
+            text-decoration: none;
         }
 
-        .btn {
-            background-color: var(--primary);
-            color: var(--white) !important;
-            padding: 10px 24px;
-            border-radius: 30px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 16px;
-            text-decoration: none;
-            display: inline-block;
-            transition: var(--transition);
-            text-align: center;
+        .logo span { color: var(--red); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
-        .btn:hover { 
-            background-color: #0056b3; 
-            transform: translateY(-2px); 
-            box-shadow: 0 5px 15px rgba(0,123,255,0.3); 
+
+        .nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav a:hover { color: #86bfff; }
+
+        .button {
+            display: inline-block;
+            background: var(--blue);
+            color: var(--white) !important;
+            border: 0;
+            border-radius: 25px;
+            padding: 11px 22px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
         }
 
         .hero {
-            background: linear-gradient(rgba(5, 10, 24, 0.38), rgba(5, 10, 24, 0.58)), url('images/hero-gujarat.jpg') center/cover;
-            height: calc(100vh - 100px);
-            min-height: 620px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            min-height: 650px;
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .55)),
+                url("images/hero-gujarat.jpg") center/cover;
             color: var(--white);
-            padding: 20px 20px 30px;
-        }
-        .hero h1 { font-size: clamp(3.2rem, 5vw, 4.2rem); line-height: 1.05; margin: 0 0 24px; font-weight: 800; letter-spacing: -1.5px; text-shadow: 0 3px 18px rgba(0,0,0,0.45); }
-        .hero p { font-size: clamp(1.05rem, 1.6vw, 1.38rem); max-width: 760px; line-height: 1.55; font-weight: 400; margin: 0 0 32px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
-        .hero .btn { min-width: 245px; padding: 14px 28px; font-size: 18px; }
-
-        .satisfaction-section { padding: 44px 20px; background: #fff; }
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .trust-card {
-            min-height: 150px;
-            padding: 24px 18px;
-            text-align: center;
-            border: 1px solid #e8edf4;
-            border-radius: 16px;
-            background: #f8fafc;
-            box-shadow: 0 8px 22px rgba(44,62,80,.06);
-        }
-        .trust-card span { display: block; font-size: 30px; margin-bottom: 8px; }
-        .trust-card strong { display: block; color: var(--primary); font-size: 24px; }
-        .trust-card p { margin: 4px 0 0; color: #667085; font-size: 14px; }
-
-        .section-title { font-size: 2.2rem; margin-bottom: 40px; color: var(--dark); position: relative; }
-        .section-title::after { content: ''; width: 80px; height: 4px; background: var(--secondary); display: block; margin: 10px auto 0; border-radius: 5px; }
-
-        .about-points {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-        .point-box {
-            background: var(--light);
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            border-top: 4px solid var(--primary);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-            transition: var(--transition);
-        }
-        .point-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
-        }
-        .point-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
-        .point-box h4 { color: var(--dark); font-size: 1.2rem; margin-bottom: 8px; }
-        .point-box p { color: #666; font-size: 0.95rem; line-height: 1.5; }
-
-        #packages {
-            background-color: #f4f7fb;
-            padding: 30px 20px 20px;
-            border-radius: 24px;
-        }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 60px auto; }
-        details.card { background: var(--white); border-radius: 15px; box-shadow: var(--shadow); overflow: hidden; transition: var(--transition); border: 1px solid #eee; }
-        details.card:hover { transform: translateY(-10px); }
-        summary { cursor: pointer; list-style: none; outline: none; }
-        summary::-webkit-details-marker { display: none; }
-        .card img { width: 100%; height: 220px; object-fit: cover; }
-        .card-info { padding: 20px; text-align: center; }
-        .card-info h3 { color: var(--primary); font-size: 1.4rem; margin-bottom: 10px; }
-        .click-hint { font-size: 0.9rem; color: var(--secondary); background: #fff0f0; padding: 5px 15px; border-radius: 20px; font-weight: 600; }
-        .modal-details { padding: 20px; background: #fdfdfd; border-top: 1px solid #eee; animation: slideDown 0.3s ease-in-out; }
-        .budget-tag { 
-            display: block; font-size: 1.1rem; color: #28a745; font-weight: 700; margin-bottom: 15px;
-         }
-        .steps-list { 
-            margin-left: 20px; font-size: 0.95rem; color: #555; 
-        }
-        .steps-list li { margin-bottom: 8px; }
-
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-        #gallery {
-            background-color: #eef4fb;
-        }
-        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; box-shadow: var(--shadow); height: 220px; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
-        .gallery-item img:hover { transform: scale(1.1); }
-
-        .feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 60px auto; }
-        .feedback-card { background: var(--white); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; border-left: 4px solid var(--secondary); }
-        .feedback-card p { font-style: italic; color: #666; margin-bottom: 15px; }
-        .feedback-card h4 { color: var(--primary); }
-        .stars { color: #FFD700; font-size: 1.2rem; }
-        .feedback-uploader {
-            max-width: 700px;
-            margin: 35px auto 60px;
-            background: var(--white);
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            border: 1px solid #eee;
-        }
-        .feedback-uploader h3 { color: var(--dark); margin-bottom: 8px; }
-        .feedback-uploader .rating-input {
             display: flex;
-            flex-direction: row-reverse;
-            justify-content: flex-end;
-            gap: 4px;
-        }
-        .feedback-uploader .rating-input input { display: none; }
-        .feedback-uploader .rating-input label {
-            color: #cbd5e1;
-            cursor: pointer;
-            font-size: 1.8rem;
-            line-height: 1;
-            margin: 0;
-        }
-        .feedback-uploader .rating-input label:hover,
-        .feedback-uploader .rating-input label:hover ~ label,
-        .feedback-uploader .rating-input input:checked ~ label { color: #FFD700; }
-        .feedback-upload-status {
-            display: none;
-            margin: 15px 0 0;
-            padding: 10px 15px;
-            border-radius: 8px;
-            background: #edf9f0;
-            color: #217a36;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            font-weight: 600;
-        }
-        #feedback-success:target ~ .feedback-uploader .feedback-upload-status { display: block; }
-        .clear-feedback-btn {
-            background: transparent;
-            color: #6c757d;
-            border: 1px solid #ced4da;
-            margin-top: 10px;
-        }
-        .clear-feedback-btn:hover {
-            background: #f1f3f5;
-            color: #343a40;
-            box-shadow: none;
+            padding: 40px 20px;
         }
 
-        #feedback {
-            background-color: #eef4fb;
-            padding: 60px 20px;
-            border-radius: 24px;
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 18px;
         }
-        #booking-area {
-            background-color: #eef4fb;
+
+        .hero p {
+            max-width: 760px;
+            margin: 0 auto 24px;
+            font-size: 18px;
+            line-height: 1.7;
         }
-        #contact {
-            background-color: #eef4fb;
-            padding: 60px 20px;
-            border-radius: 24px;
-        }
-        #contact-success {
-            display: none;
-            margin-top: 18px;
-            padding: 12px 15px;
-            border-radius: 8px;
-            background: #edf9f0;
-            color: #217a36;
+
+        section { padding: 70px 0; }
+
+        .section-title {
+            font-size: 32px;
             text-align: center;
-            font-weight: 600;
+            margin-bottom: 35px;
         }
-        #contact-success:target { display: block; }
-        .form-box {  
-            max-width: 550px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 15px; box-shadow: var(--shadow); border: 1px solid #eee;
-         }
-        .form-box-contact { 
-            max-width: 550px; margin: 60px auto; background: var(--white); padding: 40px; border-radius: 15px; border: 2px dashed #ccc; 
+
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--red);
+            margin: 10px auto 0;
         }
-        .form-group { 
-            margin-bottom: 20px; 
+
+        .features,
+        .packages,
+        .gallery,
+        .feedbacks,
+        .stats {
+            display: grid;
+            gap: 20px;
         }
-        .form-group label { 
-            display: block; font-weight: 600; margin-bottom: 8px; color: var(--dark); text-align: left; 
+
+        .features,
+        .stats { grid-template-columns: repeat(4, 1fr); }
+
+        .packages,
+        .feedbacks { grid-template-columns: repeat(3, 1fr); }
+
+        .gallery { grid-template-columns: repeat(3, 1fr); }
+
+        .feature,
+        .card,
+        .feedback,
+        .stat {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+            padding: 22px;
+            text-align: center;
         }
-        .form-group input, .form-group select, .form-group textarea {
-             width: 100%; padding: 12px 15px; border: 2px solid #eee; border-radius: 8px; font-size: 1rem; transition: var(--transition); font-family: inherit;
-       }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
-            border-color: var(--primary); outline: none; 
+
+        .feature span,
+        .stat span {
+            display: block;
+            font-size: 34px;
+            margin-bottom: 10px;
         }
-        .submit-btn { 
-            width: 100%; font-size: 1.1rem; padding: 12px; margin-top: 10px;
-         }
-        .btn-secondary { background-color: var(--secondary); }
-        
-        .booking-form { display: block; }
-        .success-box { 
-            display: none; 
-            background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%); 
-            padding: 40px 30px; 
-            border-radius: 15px; 
-            text-align: center; 
-            border: 2px solid #28a745; 
-            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.15);
+
+        .feature h3,
+        .feedback h3,
+        .card h3 {
+            color: var(--blue);
+            margin-bottom: 8px;
         }
-        .success-box h3 { color: #28a745; font-size: 26px; font-weight: 700; }
-        
-        
-        .info-alert {
-            background: #e6f4ea;
-            border-left: 4px solid #28a745;
-            padding: 15px;
-            border-radius: 6px;
-            font-size: 15px;
+
+        .feature p,
+        .feedback p,
+        .card p {
+            color: #666;
             line-height: 1.6;
-            margin: 20px 0;
-            text-align: left;
-            color: #1e7e34;
         }
 
-        #booking-success:target ~ .inner-container .booking-form { display: none; }
-        #booking-success:target ~ .inner-container .success-box { display: block; }
-        
+        .stats-section { padding: 35px 0; background: var(--white); }
+
+        .stat strong {
+            display: block;
+            color: var(--blue);
+            font-size: 24px;
+        }
+
+        .card details,
+        details.card { width: 100%; }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+        }
+
+        .package-card summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        .package-card summary::-webkit-details-marker { display: none; }
+
+        .package-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .package-card h3 {
+            color: var(--blue);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .package-card .title { padding: 18px; text-align: center; }
+
+        .view-link { color: var(--red); font-weight: 600; }
+
+        .package-info {
+            border-top: 1px solid #eee;
+            padding: 18px;
+        }
+
+        .budget {
+            color: #16843b;
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .package-info ol {
+            margin-left: 18px;
+            color: #555;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .stars { color: #ffc107; margin-bottom: 8px; }
+
+        .form-card {
+            max-width: 580px;
+            margin: auto;
+            background: var(--white);
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+            padding: 35px;
+        }
+
+        .form-card h3 {
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .form-card > p {
+            color: #777;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e1;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .rating {
+            display: flex;
+            direction: rtl;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rating input { display: none; }
+        .rating label { color: #ccd5e1; cursor: pointer; font-size: 28px; }
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label { color: #ffc107; }
+
+        .feedback-status {
+            display: none;
+            background: #edf9f0;
+            color: #217a36;
+            border-radius: 8px;
+            margin-top: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #feedback-success:target ~ .form-card .feedback-status { display: block; }
+
+        .success {
+            display: none;
+            background: #edf9f0;
+            border: 1px solid #58a76b;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #booking-success:target ~ .container .form-card .booking-form { display: none; }
+        #booking-success:target ~ .container .form-card .success { display: block; }
+
         .footer {
-            background-color: #222;
-            color: #ffffff;
-            padding: 50px 20px 20px;
-            border-top: 4px solid var(--secondary);
+            background: var(--dark);
+            color: #cbd5e1;
+            padding: 45px 20px 20px;
         }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(220px, 1fr));
-            gap: 30px;
-            max-width: 1100px;
-            margin: 0 auto;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 25px;
         }
 
-        .footer-col h3 { margin-bottom: 15px; font-size: 24px; }
-        .footer-col h3 span { color: #FF6B6B; }
-        .footer-col h4 { margin-bottom: 15px; font-size: 18px; color: #007BFF; }
-        .footer-col p { color: #cccccc; line-height: 1.6; margin-bottom: 10px; }
-        .footer-col a { color: #cccccc; text-decoration: none; }
-        .footer-col a:hover { color: #007BFF; }
-        .footer-col.text-center p {
-            margin: 0 0 8px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            background: rgba(0,123,255,.10);
-            border: 1px solid rgba(255,255,255,.05);
-            text-align: left;
-            transition: all .25s ease;
+        .footer h3,
+        .footer h4 { color: var(--blue); margin-bottom: 12px; }
+        .footer h3 span { color: var(--red); }
+        .footer p { line-height: 1.6; margin-bottom: 7px; }
+
+        .footer-links {
+            background: rgba(8,127,245,.10);
+            border-radius: 8px;
+            padding: 9px 12px;
+            margin-bottom: 8px;
         }
-        .footer-col.text-center p a {
-            display: block;
-            color: #dce5f2;
-            font-weight: 500;
+
+        .footer a {
+            color: #cbd5e1;
+            text-decoration: none;
         }
-        .footer-col.text-center p:hover {
-            background: rgba(0,123,255,.22);
-            transform: translateX(4px);
-        }
+
+        .footer a:hover { color: #86bfff; }
 
         .footer-bottom {
+            border-top: 1px solid #444;
             text-align: center;
-            width: min(1100px, calc(100% - 40px));
-            margin: 35px auto 0;
-            padding: 22px 20px 18px;
-            border-top: 1px solid rgba(255,255,255,.12);
-            border-bottom: 1px solid rgba(255,255,255,.05);
-            color: #b8c1d1;
-            font-size: 14px;
-            background: rgba(255,255,255,.025);
-            border-radius: 14px;
+            margin-top: 30px;
+            padding-top: 18px;
         }
-        .footer-bottom p { margin: 0; }
-        .footer-bottom p:first-child { color: #dce5f2; font-weight: 500; }
-        .footer-bottom p:last-child { margin-top: 8px; color: #91a0b8; font-size: 13px; letter-spacing: .3px; }
 
-        @media (max-width: 768px) {
-            .header { height: auto; min-height: 88px; padding: 12px 16px; flex-direction: column; gap: 8px; }
-            .logo h2 { font-size: 26px; }
-            .navbar { width: 100%; flex-wrap: wrap; justify-content: center; gap: 2px 4px;}
-            .navbar a { margin: 0 4px; padding: 8px 5px; font-size: 13px; }
-            .navbar .btn { min-width: 110px; margin-left: 4px; padding: 9px 12px; }
-            .hero { height: calc(100vh - 88px); min-height: 520px; }
-            .hero h1 { font-size: 2.5rem; }
-            .section-full { padding: 50px 15px; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 900px) {
+            .features,
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
-            .hero { min-height: 480px; }
-            .hero h1 { font-size: 2.15rem; }
-            .hero p { font-size: 1rem; }
-            .trust-grid { grid-template-columns: 1fr; }
-            .form-box, .form-box-contact { padding: 28px 18px; }
-            .footer-bottom { width: calc(100% - 24px); }
+
+        @media (max-width: 700px) {
+            .header {
+                height: auto;
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px 12px;
+            }
+
+            .nav a { font-size: 14px; }
+            .hero { min-height: 520px; }
+            .hero h1 { font-size: 36px; }
+            .packages,
+            .gallery,
+            .feedbacks { grid-template-columns: 1fr; }
+            .features,
+            .stats { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 24px 18px; }
         }
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#home">Skip to main content</a>
-
     <header class="header">
-        <div class="logo">
-            <h2>Wander<span>Wave</span></h2>
-        </div>
-        <nav class="navbar">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#about" class="nav-link">About Us</a>
-            <a href="#packages" class="nav-link">Tour Packages</a>
-            <a href="#gallery" class="nav-link">Gallery</a>
-            <a href="#feedback" class="nav-link">Feedback</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <a href="#booking-area" class="btn">Book Tour</a>
+        <a class="logo" href="#home">Wander<span>Wave</span></a>
+        <nav class="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#packages">Tour Packages</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#contact">Contact</a>
+            <a href="#booking" class="button">Book Tour</a>
         </nav>
     </header>
 
     <main>
-        <div class="hero text-center" id="home">
-            <h1>Welcome to WanderWave</h1>
-            <p>Experience the vibrant colors, divine temples, and untamed nature of Gujarat. Let us turn your dream vacation into a beautiful reality.</p>
-            <a href="#booking-area" class="btn">Start Your Journey</a>
-        </div>
-
-        <section class="satisfaction-section" aria-label="Customer satisfaction and service highlights">
-            <div class="trust-grid">
-                <div class="trust-card"><span>⭐</span><strong>4.9/5</strong><p>Customer satisfaction</p></div>
-                <div class="trust-card"><span>🧭</span><strong>6+</strong><p>Curated tour packages</p></div>
-                <div class="trust-card"><span>🤝</span><strong>24/7</strong><p>Travel support</p></div>
-                <div class="trust-card"><span>🛡️</span><strong>Trusted</strong><p>Clear and secure inquiries</p></div>
-            </div>
-        </section>
-
-        <section class="section-full bg-white" id="about">
-            <div class="inner-container">
-                <h2 class="section-title text-center">Why Choose WanderWave?</h2>
-                <div class="about-points">
-                    <div class="point-box">
-                        <span class="point-icon">🌍</span>
-                        <h4>Modern Explorers</h4>
-                        <p>Designed specially for modern travelers who look for unique experiences and smooth journey planning.</p>
-                    </div>
-                    <div class="point-box">
-                        <span class="point-icon">📱</span>
-                        <h4>100% Responsive UI</h4>
-                        <p>Access your travel plan anywhere, anytime on any device. Completely optimized for mobile and desktops.</p>
-                    </div>
-                    <div class="point-box">
-                        <span class="point-icon">🗺️</span>
-                        <h4>Detailed Itineraries</h4>
-                        <p>Get clear step-by-step tour guides, budget estimates, and complete location timelines for your trips.</p>
-                    </div>
-                    <div class="point-box">
-                        <span class="point-icon">📋</span>
-                        <h4>Easy Inquiry System</h4>
-                        <p>Submit your quick travel preferences through our seamless secure student-project inquiries.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="inner-container" id="packages">
-            <h2 class="section-title text-center">Exclusive Tour Packages</h2>
-            <div class="grid">
-                <details class="card">
-                    <summary>
-                        <img src="images/dwarkadhish-temple.png" alt="Dwarkadhish Temple">
-                        <div class="card-info">
-                            <h3>Dwarkadhish Temple Tour</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹6,000</span>
-                        <ol class="steps-list">
-                            <li>Arrive and check into the hotel.</li>
-                            <li>Darshan at Dwarkadhish Temple.</li>
-                            <li>Take a boat ride to Bet Dwarka.</li>
-                            <li>Enjoy sunset at Gomti Ghat.</li>
-                        </ol>
-                    </div>
-                </details>
-
-                <details class="card">
-                    <summary>
-                        <img src="images/somnath-temple.png" alt="Somnath Temple">
-                        <div class="card-info">
-                            <h3>Somnath Divine Package</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹5,000</span>
-                        <ol class="steps-list">
-                            <li>Visit the Bhalka Tirth nearby.</li>
-                            <li>Darshan at the main Somnath Temple.</li>
-                            <li>Relax at the beach promenade.</li>
-                            <li>Watch the evening Light and Sound show.</li>
-                        </ol>
-                    </div>
-                </details>
-
-                <details class="card">
-                    <summary>
-                        <img src="images/statue-of-unity.png" alt="Statue of Unity">
-                        <div class="card-info">
-                            <h3>Statue of Unity Special</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹4,000</span>
-                        <ol class="steps-list">
-                            <li>Go up to the Viewing Gallery inside the statue.</li>
-                            <li>Explore the Valley of Flowers.</li>
-                            <li>Enjoy the Jungle Safari or Pet Zone.</li>
-                            <li>Attend the Projection Mapping Laser Show.</li>
-                        </ol>
-                    </div>
-                </details>
-
-                <details class="card">
-                    <summary>
-                        <img src="images/gir-national-park.png" alt="Asiatic Lions at Gir">
-                        <div class="card-info">
-                            <h3>Sasan Gir Wildlife Trail</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹7,000</span>
-                        <ol class="steps-list">
-                            <li>Book permits online in advance.</li>
-                            <li>Take the morning open-jeep safari.</li>
-                            <li>Spot Asiatic Lions in their natural habitat.</li>
-                            <li>Visit the Devalia Safari Park.</li>
-                        </ol>
-                    </div>
-                </details>
-
-                <details class="card">
-                    <summary>
-                        <img src="images/rann-of-kutch.png" alt="White Desert in Kutch">
-                        <div class="card-info">
-                            <h3>Rann of Kutch Desert Experience</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹8,000</span>
-                        <ol class="steps-list">
-                            <li>Check into the Tent City (Rann Utsav).</li>
-                            <li>Enjoy local Kutchi food and culture.</li>
-                            <li>Experience the White Desert at sunset.</li>
-                            <li>Visit Kalo Dungar the next morning.</li>
-                        </ol>
-                    </div>
-                </details>
-
-                <details class="card">
-                    <summary>
-                        <img src="images/modhera-sun-temple.png" alt="Modhera Sun Temple">
-                        <div class="card-info">
-                            <h3>Modhera Heritage Tour</h3>
-                            <span class="click-hint">View Itinerary ▼</span>
-                        </div>
-                    </summary>
-                    <div class="modal-details">
-                        <span class="budget-tag">Budget: ₹3,000</span>
-                        <ol class="steps-list">
-                            <li>Explore the mesmerizing stepwell (Surya Kund).</li>
-                            <li>Admire the ancient stone carvings.</li>
-                            <li>Learn about Solanki architecture.</li>
-                            <li>Enjoy the 3D projection light show.</li>
-                        </ol>
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <section class="section-full bg-white" id="gallery">
-            <div class="inner-container">
-                <h2 class="section-title text-center">WanderWave Showcase Gallery</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="images/kishor-resort.jpg" alt="Rann of Kutch">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="images/gallery-somnath.jpg" alt="Somnath Temple">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="images/gallery-dwarkadhish.jpg" alt="Dwarkadhish Temple">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="images/gallery-statue-unity.jpg" alt="Statue of Unity">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="images/gallery-junagadh.jpg" alt="Uparkot Fort, Junagadh">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="images/gallery-modhera.jpg" alt="Modhera Sun Temple">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="inner-container" id="feedback">
-            <span id="feedback-success"></span>
-            <h2 class="section-title text-center">Explorer Feedbacks</h2>
-            <div class="feedback-grid">
-                <div class="feedback-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"Amazing experience! The booking process was so smooth, and the Rann of Kutch trip was unforgettable. Highly recommended!"</p>
-                    <h4>- Rahul Desai</h4>
-                </div>
-                <div class="feedback-card">
-                    <div class="stars">★★★★★</div>
-                    <p>"WanderWave made our family trip to Statue of Unity very easy. Detailed itineraries helped us plan our budget perfectly."</p>
-                    <h4>- Sneha Patel</h4>
-                </div>
-                <div class="feedback-card">
-                    <div class="stars">★★★★☆</div>
-                    <p>"Great student project! The information about Somnath and Dwarka is very accurate. UI is very beautiful."</p>
-                    <h4>- Amit Sharma</h4>
-                </div>
-            </div>
-            <div class="feedback-uploader">
-                <h3 class="text-center">Share Your Previous Trip Feedback</h3>
-                <p class="text-muted text-center mb-20">Upload a photo and tell other explorers about your experience.</p>
-                <form id="feedback-form" name="previous-trip-feedback" method="POST" action="#feedback-success" data-netlify="true" enctype="multipart/form-data">
-                    <input type="hidden" name="form-name" value="previous-trip-feedback">
-                    <div class="form-group">
-                        <label for="feedback-name">Your Name</label>
-                        <input id="feedback-name" name="name" type="text" maxlength="60" placeholder="Enter your name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Rating</label>
-                        <div class="rating-input" role="radiogroup" aria-label="Feedback rating">
-                            <input type="radio" id="rating-5" name="rating" value="5" checked>
-                            <label for="rating-5" title="5 stars">★</label>
-                            <input type="radio" id="rating-4" name="rating" value="4">
-                            <label for="rating-4" title="4 stars">★</label>
-                            <input type="radio" id="rating-3" name="rating" value="3">
-                            <label for="rating-3" title="3 stars">★</label>
-                            <input type="radio" id="rating-2" name="rating" value="2">
-                            <label for="rating-2" title="2 stars">★</label>
-                            <input type="radio" id="rating-1" name="rating" value="1">
-                            <label for="rating-1" title="1 star">★</label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="feedback-message">Your Feedback</label>
-                        <textarea id="feedback-message" name="feedback" rows="4" maxlength="500" placeholder="Share what you enjoyed..." required></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="feedback-photo">Trip Photo (optional, JPG or PNG, up to 2 MB)</label>
-                        <input id="feedback-photo" name="photo" type="file" accept="image/jpeg,image/png">
-                    </div>
-                    <button type="submit" class="btn submit-btn">Upload Feedback</button>
-                    <button type="reset" class="btn submit-btn clear-feedback-btn">Clear Form</button>
-                    <p id="feedback-status" class="feedback-upload-status" role="status">Thank you! Your feedback and photo have been submitted.</p>
-                </form>
-            </div>
-        </section>
-
-        <section class="section-full bg-white" id="booking-area">
-            <span id="booking-success"></span>
-            
-            <div class="inner-container">
-                <h2 class="section-title text-center">Book Your Tour</h2>
-                
-                <div class="form-box">
-                    <div class="booking-form text-center">
-                        <h3 class="text-primary mb-10">Enter Details & Select Package</h3>
-                        <p class="text-muted mb-20">Fill this simple form to book your favorite tour.</p>
-                        
-                        <form name="wanderwave-booking" method="POST" action="#booking-success" data-netlify="true">
-                            <input type="hidden" name="form-name" value="wanderwave-booking">
-                            <div class="form-group">
-                                <label>Full Name</label>
-                                <input type="text" name="name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Email ID</label>
-                                <input type="email" name="email" placeholder="example@mail.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Phone Number</label>
-                                <input type="tel" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label>Select Favorite Package</label>
-                                <select name="package" required>
-                                    <option value="">-- Choose a Tour Package --</option>
-                                    <option>Dwarkadhish Temple Tour</option>
-                                    <option>Somnath Divine Package</option>
-                                    <option>Statue of Unity Special</option>
-                                    <option>Sasan Gir Wildlife Trail</option>
-                                    <option>Rann of Kutch Desert Experience</option>
-                                    <option>Modhera Heritage Tour</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Travel Date</label>
-                                <input type="date" name="travel-date" required>
-                            </div>
-                            
-                            <button type="submit" class="btn submit-btn">Confirm Booking</button>
-                        </form>
-                    </div>
-                    <div class="success-box">
-                        <div style="font-size:50px;margin-bottom:15px;">✨🎉✨</div>
-                        <h3>Booking Request Successful!</h3>
-                        <p class="text-muted">Thank you for choosing WanderWave! Your dream journey is just a step away.</p>
-                        
-                        <div class="info-alert">
-                            <strong>📩 What's Next?</strong><br>
-                            All the next steps, itinerary details, and payment information will be sent directly to your entered <b>Email ID</b> and <b>Phone Number</b> shortly.
-                        </div>
-                        
-                        <a href="#booking-area" class="btn btn-success" style="padding: 10px 25px; font-size: 15px;">Plan Another Tour</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="inner-container" id="contact">
-            <h2 class="section-title text-center">Contact Our Mentors</h2>
-            <div class="form-box-contact">
-                <p class="text-muted text-center mb-20">Have any queries regarding the planning? Drop a message!</p>
-                <form name="wanderwave-contact" method="POST" action="#contact-success" data-netlify="true">
-                    <input type="hidden" name="form-name" value="wanderwave-contact">
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Message</label>
-                        <textarea rows="4" name="message" placeholder="How can we guide you?" required></textarea>
-                    </div>
-                    <button type="submit" class="btn submit-btn btn-secondary">Send Message</button>
-                </form>
-                <span id="contact-success">Thank you! Your message has been submitted successfully.</span>
-            </div>
-        </section>
-    </main>
-
-   <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3 class="text-primary">Wander<span>Wave</span></h3>
+        <section class="hero" id="home">
+            <div>
+                <h1>Welcome to WanderWave</h1>
                 <p>Experience the vibrant colors, divine temples, and untamed nature of Gujarat. Let us turn your dream vacation into a beautiful reality.</p>
+                <a href="#booking" class="button">Start Your Journey</a>
             </div>
-            
-            <div class="footer-col text-center">
-                <h4>Quick Links</h4>
-                <p><a href="#home">🏠 Home</a></p>
-                <p><a href="#about">ℹ️ About Us</a></p>
-                <p><a href="#packages">🧳 Tour Packages</a></p>
-                <p><a href="#gallery">🖼️ Gallery</a></p>
-                <p><a href="#feedback">⭐ Feedback</a></p>
-                <p><a href="#booking-area">📅 Book Your Tour</a></p>
+        </section>
+
+        <section class="stats-section">
+            <div class="container stats">
+                <div class="stat"><span>⭐</span><strong>4.9/5</strong><p>Customer Satisfaction</p></div>
+                <div class="stat"><span>🧭</span><strong>6+</strong><p>Tour Packages</p></div>
+                <div class="stat"><span>🤝</span><strong>24/7</strong><p>Travel Support</p></div>
+                <div class="stat"><span>🛡️</span><strong>Trusted</strong><p>Secure Inquiries</p></div>
             </div>
+        </section>
 
-            <div class="footer-col">
-                <h4>Contact Info</h4>
-                <p><strong>📧 Email:</strong> hello@wanderwave.com</p>
-                <p><strong>📞 Phone:</strong> +91 98765 43210</p>
-                <p><strong>📍 Location:</strong> Gujarat, India</p>
-                <p><strong>🕘 Support:</strong> Mon-Sat, 9:00 AM-7:00 PM</p>
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">Why Choose WanderWave?</h2>
+                <div class="features">
+                    <div class="feature"><span>🌍</span><h3>Modern Explorers</h3><p>Unique experiences and smooth journey planning.</p></div>
+                    <div class="feature"><span>📱</span><h3>Responsive UI</h3><p>Works on mobile, tablet, and desktop devices.</p></div>
+                    <div class="feature"><span>🗺️</span><h3>Detailed Itineraries</h3><p>Clear guides, budgets, and travel timelines.</p></div>
+                    <div class="feature"><span>📋</span><h3>Easy Inquiries</h3><p>Simple forms for bookings and contact messages.</p></div>
+                </div>
             </div>
-
-            <div class="footer-col">
-                <h4>Website Access</h4>
-                <p>🖥️ <strong>Desktop:</strong> Full site layout</p>
-                <p>📱 <strong>Mobile:</strong> Responsive view</p>
-                <p>🌐 <strong>Online:</strong> WanderWave website</p>
-                <p>📋 <strong>Forms:</strong> Booking, feedback &amp; inquiry</p>
-                <p>🧭 <strong>Services:</strong> Tours, places &amp; gallery</p>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 WanderWave Gujarat | Your Personal Travel Guide | All rights reserved </p>
-            <p>Prepared by Vraj Chauhan</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+        </section>
