@@ -272,22 +272,17 @@
             transform: translateX(-50%);
             width: calc(100% - 28px);
             padding: 9px 14px;
-            border: 1px solid rgba(255,255,255,.55);
+            border: 0;
             border-radius: 25px;
-            background: rgba(17,24,39,.38);
-            backdrop-filter: blur(6px);
+            background: rgba(17,24,39,.58);
             color: var(--white);
             font-family: inherit;
             font-weight: 600;
             text-align: center;
-            cursor: pointer;
+            pointer-events: none;
             transition: .25s ease;
         }
 
-        .gallery-name:hover {
-            background: rgba(17,24,39,.68);
-            border-color: rgba(255,255,255,.85);
-        }
 
         .stars { color: #ffc107; margin-bottom: 8px; }
 
@@ -513,27 +508,27 @@
                 <div class="gallery">
                     <div class="gallery-item">
                         <img src="images/kishor-resort.jpg" alt="Rann of Kutch">
-                        <button type="button" class="gallery-name">Rann of Kutch</button>
+                        <span class="gallery-name">Rann of Kutch</span>
                     </div>
                     <div class="gallery-item">
                         <img src="images/gallery-somnath.jpg" alt="Somnath Temple">
-                        <button type="button" class="gallery-name">Somnath Temple</button>
+                        <span class="gallery-name">Somnath Temple</span>
                     </div>
                     <div class="gallery-item">
                         <img src="images/gallery-dwarkadhish.jpg" alt="Dwarkadhish Temple">
-                        <button type="button" class="gallery-name">Dwarkadhish Temple</button>
+                        <span class="gallery-name">Dwarkadhish Temple</span>
                     </div>
                     <div class="gallery-item">
                         <img src="images/gallery-statue-unity.jpg" alt="Statue of Unity">
-                        <button type="button" class="gallery-name">Statue of Unity</button>
+                        <span class="gallery-name">Statue of Unity</span>
                     </div>
                     <div class="gallery-item">
                         <img src="images/gallery-junagadh.jpg" alt="Junagadh">
-                        <button type="button" class="gallery-name">Junagadh</button>
+                        <span class="gallery-name">Junagadh</span>
                     </div>
                     <div class="gallery-item">
                         <img src="images/gallery-modhera.jpg" alt="Modhera Sun Temple">
-                        <button type="button" class="gallery-name">Modhera Sun Temple</button>
+                        <span class="gallery-name">Modhera Sun Temple</span>
                     </div>
                 </div>
             </div>
